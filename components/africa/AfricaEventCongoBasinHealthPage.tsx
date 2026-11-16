@@ -57,8 +57,8 @@ export function AfricaEventCongoBasinHealthPage() {
             Location: Online | Friday, 27 November 2026
           </p>
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Ottawa (EST): 9:00 am – 10:30 am | South Africa (SAST): 4:00 pm – 5:30 pm | Kenya / Ethiopia
-            (EAT): 5:00 pm – 6:30 pm | Cameroon/Nigeria (WAT): 3:00 pm – 4:30 pm
+            Ottawa (EST): 8:00 am – 9:30 am | South Africa (SAST): 3:00 pm – 4:30 pm | Kenya / Ethiopia
+            (EAT): 4:00 pm – 5:30 pm | Cameroon/Nigeria (WAT): 2:00 pm – 3:30 pm
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
