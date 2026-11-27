@@ -91,7 +91,7 @@ const TEAM: Member[] = [
     id: "peace",
     initials: "PW",
     name: "Peace Wamukama Namale",
-    role: "Digital Futures Program Associate",
+    role: "Digital Futures Program Associate (Uganda)",
     bio: "Peace Wamukama Namale is a Digital Futures Program Associate at the Real Life Research Institute (RLRI), with a background in Information Technology and an interest in the intersection of technology, research and society. Peace is particularly interested in how digital developments shape the way people, institutions and communities interact and operate. Their interests include emerging technologies, digital innovation, and the opportunities and challenges they present. Through their work at RLRI, Peace looks forward to contributing to the exploration of digital futures and engaging in research that deepens understanding of technological change and its implications.",
     photo: "/assets/Team/Peace.jpg",
   },
