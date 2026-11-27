@@ -202,6 +202,40 @@ export function AfricaPolicyBriefsPage() {
               </span>
             ))}
           </div>
+          <div className="mt-12 rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50 sm:p-8">
+            <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Writing a policy brief for RLRI?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Follow our writing guidelines to structure, format, and submit your policy brief.
+            </p>
+            <div className="mt-6 flex justify-center">
+              <Image
+                src="/assets/publications/rlri-policy-brief-writing-guidelines.png"
+                alt="RLRI Policy Brief Writing Guidelines infographic"
+                width={800}
+                height={2000}
+                className="h-auto w-full max-w-[480px] rounded-lg border border-zinc-200/90 dark:border-zinc-800"
+              />
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="/assets/publications/rlri-policy-brief-writing-guidelines.pdf"
+                download
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal-700 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-600"
+              >
+                Download guidelines (PDF)
+              </a>
+              <a
+                href="mailto:contact-africa@reallifeinstitute.org?subject=Manuscript%20submission%20%E2%80%94%20RLRI%20Africa%20Programs"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-200 bg-white px-6 text-sm font-semibold text-zinc-800 transition hover:border-teal-700/40 hover:text-teal-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              >
+                Submit a manuscript
+              </a>
+            </div>
+          </div>
+
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <Link
               href={africaRoutes.publications}
