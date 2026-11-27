@@ -307,6 +307,13 @@ function normalizePost(source: WpSource, post: WpApiPost): WpPostWithSource {
   };
 }
 
+function applyAfricaProgramOverride(post: WpPostWithSource): WpPostWithSource {
+  const programKey = AFRICA_BLOG_PROGRAM_BY_SLUG[post.slug];
+  if (!programKey || post.programKey) return post;
+  const programLabel = AFRICA_PROGRAM_META[programKey].label;
+  return { ...post, programKey, programLabel, theme: programLabel };
+}
+
 const AFRICA_PROGRAM_QUERY_VALUES: Record<AfricaProgramKey, string[]> = {
   oceans: ["oceans", "ocean", "ocean-maritime"],
   "digital-futures": ["digital-futures", "digital", "technology-society"],
@@ -454,6 +461,19 @@ const AFRICA_CAT = {
   storiesAp: 43,  // Legacy "Stories AP" ID; fallback by category name/slug is applied.
 } as const;
 
+/**
+ * Published journal posts that are not in the Blog AP category yet.
+ * Merged into the listing so a new article is not invisible until the CMS category is fixed.
+ */
+const AFRICA_LISTED_BLOG_SLUGS = [
+  "building-with-nature-how-ecosystem-based-adaptation-can-strengthen-climate-resilience-in-sub-saharan-africa",
+] as const;
+
+const AFRICA_BLOG_PROGRAM_BY_SLUG: Partial<Record<string, AfricaProgramKey>> = {
+  "building-with-nature-how-ecosystem-based-adaptation-can-strengthen-climate-resilience-in-sub-saharan-africa":
+    "climate",
+};
+
 const BLOG_AP_CATEGORY_NAMES = new Set(["blog ap"]);
 const STORIES_AP_CATEGORY_NAMES = new Set(["stories ap"]);
 const AFRICA_CATEGORY_PAGE_SIZE = 100;
@@ -487,6 +507,23 @@ async function fetchAfricaPostsRaw(
     if (posts.length < perPage) break;
   }
   return dedupePosts(all);
+}
+
+async function fetchAfricaPostBySlug(slug: string): Promise<WpApiPost | null> {
+  const url = new URL(`${API.africa}/posts`);
+  url.searchParams.set("slug", slug);
+  url.searchParams.set(
+    "_fields",
+    "id,slug,date,modified,title,excerpt,categories,featured_media,yoast_head_json,_links",
+  );
+  url.searchParams.set("_embed", "author,wp:term,wp:featuredmedia");
+  const posts = await wpFetchJsonWithAfricaFallback<WpApiPost[]>(url.toString());
+  return Array.isArray(posts) ? (posts[0] ?? null) : null;
+}
+
+async function fetchListedAfricaBlogExtras(): Promise<WpApiPost[]> {
+  const posts = await Promise.all(AFRICA_LISTED_BLOG_SLUGS.map((slug) => fetchAfricaPostBySlug(slug)));
+  return posts.filter((post): post is WpApiPost => post != null);
 }
 
 function dedupePosts(posts: WpApiPost[]) {
@@ -561,16 +598,21 @@ async function fetchAfricaPostsForCategory(
 
 /** Africa "Blog-AP" category posts, newest first. Safe on fetch failure (empty list). */
 async function getAfricaPostsUncached(): Promise<WpPostWithSource[]> {
-  const posts = await fetchAfricaPostsForCategory(AFRICA_CAT.blogAp, BLOG_AP_CATEGORY_NAMES);
-  return posts
-    .map((p) => normalizePost("africa", p))
+  const [posts, extras] = await Promise.all([
+    fetchAfricaPostsForCategory(AFRICA_CAT.blogAp, BLOG_AP_CATEGORY_NAMES),
+    fetchListedAfricaBlogExtras(),
+  ]);
+  return dedupePosts([...extras, ...posts])
+    .map((p) => applyAfricaProgramOverride(normalizePost("africa", p)))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export async function getAfricaPosts(): Promise<WpPostWithSource[]> {
-  const posts = await unstable_cache(getAfricaPostsUncached, ["africa-posts", POST_IMAGE_CACHE_KEY], {
-    revalidate: WP_REVALIDATE_SECONDS,
-  })();
+  const posts = await unstable_cache(
+    getAfricaPostsUncached,
+    ["africa-posts", POST_IMAGE_CACHE_KEY, AFRICA_LISTED_BLOG_SLUGS.join("|")],
+    { revalidate: WP_REVALIDATE_SECONDS },
+  )();
   // Avoid serving a stale empty list from a prior CMS outage.
   if (posts.length === 0) return getAfricaPostsUncached();
   return posts;
@@ -593,12 +635,15 @@ export async function isAfricaWpAvailable(): Promise<boolean> {
 
 /** Lightweight fetch for homepage cards — one CMS request, small payload. */
 async function getAfricaPostsPreviewUncached(limit: number): Promise<WpPostWithSource[]> {
-  const posts = await fetchAfricaPostsForCategory(AFRICA_CAT.blogAp, BLOG_AP_CATEGORY_NAMES, {
-    perPage: Math.min(Math.max(limit, 1), 20),
-    maxPages: 1,
-  });
-  return posts
-    .map((p) => normalizePost("africa", p))
+  const [posts, extras] = await Promise.all([
+    fetchAfricaPostsForCategory(AFRICA_CAT.blogAp, BLOG_AP_CATEGORY_NAMES, {
+      perPage: Math.min(Math.max(limit, 1), 20),
+      maxPages: 1,
+    }),
+    fetchListedAfricaBlogExtras(),
+  ]);
+  return dedupePosts([...extras, ...posts])
+    .map((p) => applyAfricaProgramOverride(normalizePost("africa", p)))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, limit);
 }
@@ -606,7 +651,7 @@ async function getAfricaPostsPreviewUncached(limit: number): Promise<WpPostWithS
 export async function getAfricaPostsPreview(limit = 3): Promise<WpPostWithSource[]> {
   return unstable_cache(
     () => getAfricaPostsPreviewUncached(limit),
-    ["africa-posts-preview", POST_IMAGE_CACHE_KEY, String(limit)],
+    ["africa-posts-preview", POST_IMAGE_CACHE_KEY, AFRICA_LISTED_BLOG_SLUGS.join("|"), String(limit)],
     {
       revalidate: WP_REVALIDATE_SECONDS,
     },
@@ -655,7 +700,8 @@ export async function getPost(
   const post = posts[0];
   if (!post) return null;
 
-  return normalizePost(source, post);
+  const normalized = normalizePost(source, post);
+  return source === "africa" ? applyAfricaProgramOverride(normalized) : normalized;
 }
 
 /** Headings that are UI chrome, not webinar titles (Elementor / ElementsKit). */

@@ -187,6 +187,14 @@ const LLOYD_GEORGE_BANDA_AUTHOR: AuthorProfile = {
   bio: "Lloyd George Banda is a political economist with expertise in applied econometrics, development economics, comparative politics, and public policy. He serves as a Postdoctoral Research Fellow on the BAOBAB synthesis team Climate Vulnerabilities, Conflicts, and Livelihood Dynamics in the Sahel (Climate Sahel Team). He holds a PhD in Political Science from Stellenbosch University. He has a strong background on governance and the effects of government policy on development outcomes at both the domestic and international levels. This work is geographically anchored in Sub-Saharan Africa and aligned with United Nations Sustainable Development Goal 16 (Peace, Justice, and Strong Institutions) and the interaction thereof with the three pillars of prosperity: environmental equilibrium, economic viability, and social equity. To support this research, Lloyd draws on a mixed-methods approach, combining qualitative inquiry with quantitative techniques such as economic modelling and computational analysis, using tools including Stata, AMOS, Python, and SPSS.",
 };
 
+const ROSELYN_RUVIMBO_KWARAMBA_AUTHOR: AuthorProfile = {
+  name: "Roselyn Ruvimbo Kwaramba",
+  role: "Research Fellow",
+  linkedin: "https://www.linkedin.com/in/ruvimbo-kwaramba-8208a2198/",
+  avatar: "/assets/Team/Roselyn.webp",
+  bio: "Roselyn Ruvimbo Kwaramba is a Research Fellow at the Real Life Research Institute (RLRI) with a country focus on Zimbabwe. She supports senior research teams, coordinates community development initiatives, and contributes to project implementation, with particular attention to locally grounded and community-responsive research. Her work strengthens RLRI’s engagement with community development and resilience-focused programming in Zimbabwe. Roselyn holds a Bachelor of Science in Community Development Studies and is currently pursuing a Master of Arts in Disaster Risk Reduction Management Systems.",
+};
+
 const GEORGE_LIVINGSTONE_AUTHOR: AuthorProfile = {
   name: "George Livingstone",
   role: "Author",
@@ -320,6 +328,8 @@ const AUTHOR_OVERRIDES: Record<string, AuthorProfile[]> = {
   "why-misinformation-spreads-faster-than-facts-and-how-ai-could-help-counter-it":
     [ERNEST_LEQUIMBOH_AUTHOR],
   "proliferation-of-transnational-trafficking-in-arms-in-sub-saharan-africa": [GEORGE_LIVINGSTONE_AUTHOR],
+  "building-with-nature-how-ecosystem-based-adaptation-can-strengthen-climate-resilience-in-sub-saharan-africa":
+    [ROSELYN_RUVIMBO_KWARAMBA_AUTHOR],
   "chokepoints-and-consequences-how-disruptions-at-hormuz-and-bab-el-mandeb-are-affecting-the-horn-of-africas-economy-and-security":
     [SOLOMON_KIMAITA_AUTHOR],
   "aid-for-trade-and-development-cuts-how-donor-policy-shifts-are-deepening-the-climate-conflict-crisis-in-the-sahel":
@@ -484,6 +494,9 @@ const TITLE_AUTHOR_OVERRIDES: Record<string, AuthorProfile[]> = {
   [normalizeTitleKey(
     "Chokepoints and Consequences: How Disruptions at Hormuz and Bab el-Mandeb Are Affecting the Horn of Africa’s Economy and Security",
   )]: [SOLOMON_KIMAITA_AUTHOR],
+  [normalizeTitleKey(
+    "Building with Nature: How Ecosystem-Based Adaptation Can Strengthen Climate Resilience in Sub-Saharan Africa",
+  )]: [ROSELYN_RUVIMBO_KWARAMBA_AUTHOR],
 };
 
 function DownloadIcon() {
