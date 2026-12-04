@@ -9,4 +9,5 @@ export const masterClassLearners: MasterClassLearner[] = [
   { id: "roselyn", name: "Roselyn Ruvimbo Kwaramba", office: "Zimbabwe" },
   { id: "wisdom", name: "Wisdom Tokame", office: "Ghana" },
   { id: "nfor", name: "Nfor Christelle Mugha", office: "Cameroon" },
+  { id: "peace", name: "Peace Wamukama Namale", office: "Uganda" },
 ];

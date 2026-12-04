@@ -22,6 +22,15 @@ export function MasterClassShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex items-center gap-2">
             <Link
+              href={africaRoutes.learn}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200/80 bg-teal-50 px-3 py-2 text-sm font-medium text-teal-800 transition hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/40 dark:border-teal-800/60 dark:bg-teal-950/60 dark:text-teal-200 dark:hover:bg-teal-900/60"
+            >
+              Learning Hub
+              <span className="rounded-full bg-teal-700/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-teal-700 dark:bg-teal-300/15 dark:text-teal-200">
+                Preview
+              </span>
+            </Link>
+            <Link
               href={africaRoutes.home}
               className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/40 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             >
