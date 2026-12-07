@@ -4,6 +4,7 @@ export const MASTER_CLASS_OFFICES = [
   "Ghana",
   "Cameroon",
   "Canada",
+  "Uganda",
 ] as const;
 
 export type MasterClassOffice = (typeof MASTER_CLASS_OFFICES)[number];

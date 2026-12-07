@@ -87,12 +87,168 @@ body {
   animation: mc-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Year-in-review (end-of-year) celebratory section */
+@keyframes yir-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.72) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1) rotate(18deg);
+  }
+}
+
+@keyframes yir-flow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+.yir-sparkle {
+  animation: yir-twinkle 4.5s ease-in-out infinite;
+}
+
+.yir-flow {
+  background-size: 200% 100%;
+  animation: yir-flow 7s linear infinite;
+}
+
+.yir-reveal {
+  opacity: 0;
+}
+
+.yir-reveal.is-visible {
+  animation: home-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Drifting snow / light particles */
+@keyframes yir-fall {
+  0% {
+    transform: translateY(-14%) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: var(--yir-flake-opacity, 0.8);
+  }
+
+  88% {
+    opacity: var(--yir-flake-opacity, 0.8);
+  }
+
+  100% {
+    transform: translateY(116%) translateX(var(--yir-drift, 16px)) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.yir-flake {
+  animation: yir-fall var(--yir-dur, 9s) linear var(--yir-delay, 0s) infinite;
+}
+
+/* Slow drifting aurora wash */
+@keyframes yir-aurora {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate3d(6%, -3%, 0) scale(1.14);
+    opacity: 0.85;
+  }
+}
+
+.yir-aurora {
+  animation: yir-aurora 18s ease-in-out infinite;
+}
+
+/* Light sweep across the heading / badge */
+@keyframes yir-shimmer {
+  from {
+    background-position: -150% 0;
+  }
+
+  to {
+    background-position: 250% 0;
+  }
+}
+
+.yir-shimmer {
+  background-size: 220% 100%;
+  animation: yir-shimmer 6.5s ease-in-out infinite;
+}
+
+/* One-shot confetti burst on reveal */
+@keyframes yir-confetti {
+  0% {
+    transform: translateY(-16px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  14% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(var(--yir-confetti-y, 300px)) translateX(var(--yir-confetti-x, 0)) rotate(var(--yir-confetti-r, 540deg));
+    opacity: 0;
+  }
+}
+
+.yir-confetti {
+  animation: yir-confetti var(--yir-confetti-dur, 3s) cubic-bezier(0.2, 0.6, 0.3, 1) var(--yir-confetti-delay, 0s) both;
+}
+
+/* Soft pulsing glow behind the big numbers */
+@keyframes yir-glow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.88);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(1.1);
+  }
+}
+
+.yir-glow {
+  animation: yir-glow 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-fade-up,
   .home-float-slow,
   .mc-fade-up,
-  .mc-celebrate {
+  .mc-celebrate,
+  .yir-sparkle,
+  .yir-flow,
+  .yir-reveal.is-visible,
+  .yir-flake,
+  .yir-aurora,
+  .yir-shimmer,
+  .yir-confetti,
+  .yir-glow {
     animation: none;
+  }
+
+  .yir-flake,
+  .yir-confetti {
+    opacity: 0;
+  }
+
+  .yir-reveal {
+    opacity: 1;
   }
 
   .mc-ring circle:last-of-type {
