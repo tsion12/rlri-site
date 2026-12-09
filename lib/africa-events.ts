@@ -47,17 +47,18 @@ export type AfricaEventHighlight = {
 
 const AFRICA_WEBINAR_EVENTS: AfricaWebinarEvent[] = [
   {
-    id: "water-sanitation-2025",
+    id: "water-sanitation-2026",
     title: "Assuring Sustainable Water Availability and Safe Sanitation Systems in Africa",
-    locationDate: "Online webinar | Friday, February 21, 2025",
+    subtitle: "What Is Working, What Isn't, and Why?",
+    locationDate: "Online webinar | Friday, February 27, 2026",
     timezoneLine: "Pan-African webinar session",
     summary:
       "This Pan-African webinar brought together researchers, policy practitioners, and civil society actors to discuss governance, sustainability, and financing challenges affecting water availability and sanitation systems across Africa.",
-    isoDate: "2025-02-21T09:00:00-05:00",
+    isoDate: "2026-02-27T09:00:00-05:00",
     durationMinutes: 90,
     time: "9:00 AM – 10:30 AM (Ottawa, EST)",
     format: "Pan-African Webinar",
-    href: africaRoutes.events,
+    href: africaRoutes.eventWaterSanitation,
     registerHref: null,
     supportProgram: "05",
     tags: ["Water & Sanitation", "Governance"],

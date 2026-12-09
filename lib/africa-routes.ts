@@ -11,6 +11,7 @@ export const africaRoutes = {
   volunteers: "/africa/volunteers",
   career: "/africa/career",
   events: "/africa/events",
+  eventWaterSanitation: "/africa/events/assuring-sustainable-water-availability-sanitation-africa",
   eventNextWebinar: "/africa/events/tensions-middle-east-security-digital-infrastructure",
   eventClimateAdaptation: "/africa/events/rethinking-climate-adaptation-in-africa",
   eventEbolaDrc: "/africa/events/ebola-responses-drc-conflict-aid-misinformation",
