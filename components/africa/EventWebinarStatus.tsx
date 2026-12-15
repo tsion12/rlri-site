@@ -18,7 +18,7 @@ const UNITS = ["days", "hours", "minutes", "seconds"] as const;
 const LABELS = { days: "Days", hours: "Hrs", minutes: "Min", seconds: "Sec" };
 
 const PHASE_LABEL: Record<Exclude<AfricaEventPhase, "ended">, string> = {
-  countdown: "Countdown to webinar",
+  countdown: "Countdown",
   "starting-soon": "Starting soon",
   live: "Live now",
 };
@@ -39,6 +39,8 @@ type Props = {
   joinHref?: string | null;
   variant?: Variant;
   showTitle?: boolean;
+  /** Event noun for labels ("webinar", "quiz"). */
+  noun?: string;
 };
 
 function CountdownGrid({
@@ -93,6 +95,7 @@ export function EventWebinarStatus({
   joinHref,
   variant = "banner",
   showTitle = true,
+  noun = "webinar",
 }: Props) {
   const startMs = new Date(startISO).getTime();
   const endMs = new Date(endISO).getTime();
@@ -121,7 +124,12 @@ export function EventWebinarStatus({
   const titleClass =
     variant === "banner" ? "mt-1 text-sm text-teal-100" : "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
   const phaseLabels = variant === "card" ? PHASE_LABEL_COMPACT : PHASE_LABEL;
-  const phaseLabel = phase === "countdown" ? phaseLabels.countdown : phaseLabels[phase];
+  const phaseLabel =
+    phase === "countdown"
+      ? variant === "card"
+        ? phaseLabels.countdown
+        : `${phaseLabels.countdown} to ${noun}`
+      : phaseLabels[phase];
   const compact = variant === "card";
 
   const liveBadge =
@@ -160,7 +168,7 @@ export function EventWebinarStatus({
           {liveBadge}
           {liveJoinHref && !compact ? (
             <a href={liveJoinHref} target="_blank" rel="noopener noreferrer" className={joinButtonClass}>
-              Join webinar
+              Join {noun}
             </a>
           ) : null}
         </div>

@@ -58,3 +58,15 @@ export const PROGRAM_META: Record<WebinarProgramOrdinal, ProgramMeta> = {
 };
 
 export const PROGRAM_ORDINALS: WebinarProgramOrdinal[] = ["01", "02", "03", "04", "05"];
+
+/** Chip/dot styling for institute-wide events that no single program team supports (e.g. the Year-End Quiz). */
+export const INSTITUTE_EVENT_META: Pick<ProgramMeta, "shortName" | "dotClass" | "chipClass"> = {
+  shortName: "Institute-wide",
+  dotClass: "bg-red-500",
+  chipClass: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300",
+};
+
+/** Program meta for an event, falling back to the institute-wide style when it has no supporting team. */
+export function eventProgramMeta(program: WebinarProgramOrdinal | undefined) {
+  return program ? PROGRAM_META[program] : INSTITUTE_EVENT_META;
+}

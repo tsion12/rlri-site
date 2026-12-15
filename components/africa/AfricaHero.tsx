@@ -15,6 +15,8 @@ type HeroEventHighlight = {
   registerHref?: string | null;
   joinHref?: string | null;
   link?: string;
+  /** Event noun for labels ("webinar", "quiz"). */
+  noun?: string;
 };
 
 type Props = {
@@ -207,6 +209,7 @@ export function AfricaHero({ featuredPost, upcomingEvent }: Props) {
                   eventHref={featuredAnnouncementHref}
                   registerHref={upcomingEvent.registerHref}
                   joinHref={upcomingEvent.joinHref}
+                  noun={upcomingEvent.noun}
                 />
               ) : (
                 <Link href={featuredAnnouncementHref} className="mt-3 inline-flex text-sm font-semibold text-emerald-800 hover:underline dark:text-emerald-300">

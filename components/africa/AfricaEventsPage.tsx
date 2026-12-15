@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AfricaEventsSchedule } from "@/components/africa/AfricaEventsSchedule";
 import { AfricaWebinarIntroSection } from "@/components/africa/AfricaWebinarIntroSection";
-import { getAfricaWebinarEvents, getCategorizedAfricaEvents } from "@/lib/africa-events";
+import { eventNoun, getAfricaWebinarEvents, getCategorizedAfricaEvents } from "@/lib/africa-events";
 import { WebinarProgramSupportLine } from "@/components/africa/WebinarProgramSupportLine";
 
 const MONTHS_SHORT = [
@@ -18,9 +18,10 @@ export function AfricaEventsPage() {
   const events = getAfricaWebinarEvents();
   const nextEvent = getCategorizedAfricaEvents().upcoming[0] ?? null;
 
-  const totalWebinars = events.length;
-  const recordingsAvailable = events.filter((event) => event.recordingHref).length;
-  const programTeams = new Set(events.map((event) => event.supportProgram)).size;
+  const webinars = events.filter((event) => eventNoun(event) === "webinar");
+  const totalWebinars = webinars.length;
+  const recordingsAvailable = webinars.filter((event) => event.recordingHref).length;
+  const programTeams = new Set(webinars.map((event) => event.supportProgram)).size;
 
   const seriesStats = [
     { value: String(totalWebinars), label: "Webinars convened since 2025" },
@@ -31,7 +32,9 @@ export function AfricaEventsPage() {
 
   const finalCtaHref = nextEvent?.registerHref ?? "#upcoming";
   const finalCtaExternal = Boolean(nextEvent?.registerHref);
-  const finalCtaLabel = nextEvent?.registerHref ? "Register for the next webinar" : "See upcoming webinars";
+  const finalCtaLabel = nextEvent?.registerHref
+    ? `Register for the next ${eventNoun(nextEvent)}`
+    : "See upcoming webinars";
 
   return (
     <>

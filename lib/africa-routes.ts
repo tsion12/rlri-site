@@ -20,6 +20,7 @@ export const africaRoutes = {
   eventWasteToWealth: "/africa/events/turning-waste-into-wealth-creative-recycling-african-schools",
   eventCongoBasinHealth:
     "/africa/events/linking-climate-adaptation-health-access-baka-bantu-congo-basin",
+  eventYearEndQuiz: "/africa/events/rlri-year-end-quiz-2026",
   programs: "/africa/programs",
   /** Learning Hub (paid courses & certificates). Passcode-gated until launch. */
   learn: "/africa/learn",

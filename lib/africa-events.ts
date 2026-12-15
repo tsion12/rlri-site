@@ -10,8 +10,13 @@ export type AfricaWebinarSpeaker = {
   photo?: string;
 };
 
+/** "webinar" (default) or a special institute-wide event such as the Year-End Quiz. */
+export type AfricaEventKind = "webinar" | "quiz";
+
 export type AfricaWebinarEvent = {
   id: string;
+  /** Defaults to "webinar". Drives wording such as "Join webinar" vs "Join quiz". */
+  kind?: AfricaEventKind;
   title: string;
   subtitle?: string;
   locationDate: string;
@@ -26,7 +31,8 @@ export type AfricaWebinarEvent = {
   registerHref: string | null;
   /** Live session link (e.g. Zoom); used for Join buttons when the webinar is live. */
   joinHref?: string | null;
-  supportProgram: WebinarProgramOrdinal;
+  /** Supporting research team; omit for institute-wide events (e.g. the Year-End Quiz). */
+  supportProgram?: WebinarProgramOrdinal;
   tags: string[];
   policyBriefHref: string | null;
   recordingHref: string | null;
@@ -43,6 +49,7 @@ export type AfricaEventHighlight = {
   eventEndISO: string;
   registerHref: string | null;
   joinHref?: string | null;
+  noun: string;
 };
 
 const AFRICA_WEBINAR_EVENTS: AfricaWebinarEvent[] = [
@@ -249,7 +256,32 @@ const AFRICA_WEBINAR_EVENTS: AfricaWebinarEvent[] = [
       },
     ],
   },
+  {
+    id: "rlri-year-end-quiz-2026",
+    kind: "quiz",
+    title: "RLRI Year-End Quiz 2026",
+    subtitle: "A live, festive quiz on everything we shared this year",
+    locationDate: "Live on Zoom | Friday, 18 December 2026",
+    timezoneLine:
+      "Ottawa (EST): 8:00 am – 9:00 am | Cameroon/Nigeria (WAT): 2:00 pm – 3:00 pm | South Africa (SAST): 3:00 pm – 4:00 pm | Kenya / Ethiopia (EAT): 4:00 pm – 5:00 pm",
+    summary:
+      "Close out 2026 with the RLRI Africa Program community. Play live on your phone, no app needed, and test what you know about our 2026 webinars, blogs and policy briefs. Ten winners share $360 in prizes: the top five players in each part.",
+    isoDate: "2026-12-18T08:00:00-05:00",
+    durationMinutes: 60,
+    time: "4:00 PM EAT · 2:00 PM WAT · 8:00 AM EST",
+    format: "Live Online Quiz",
+    href: africaRoutes.eventYearEndQuiz,
+    registerHref: "https://forms.cloud.microsoft/r/7wd5e9AStn",
+    tags: ["Year-End Quiz", "Community", "Prizes"],
+    policyBriefHref: null,
+    recordingHref: null,
+  },
 ];
+
+/** Lower-case noun for an event's call-to-action labels ("Join webinar", "Join quiz"). */
+export function eventNoun(event: Pick<AfricaWebinarEvent, "kind">): string {
+  return event.kind === "quiz" ? "quiz" : "webinar";
+}
 
 function toMillis(isoDate: string) {
   return new Date(isoDate).getTime();
@@ -281,5 +313,6 @@ export function getUpcomingAfricaEventHighlight(now = new Date()): AfricaEventHi
     eventEndISO: getEventEndIso(next),
     registerHref: next.registerHref,
     joinHref: next.joinHref ?? null,
+    noun: eventNoun(next),
   };
 }

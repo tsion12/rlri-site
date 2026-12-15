@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { AfricaWebinarEvent, WebinarProgramOrdinal } from "@/lib/africa-events";
+import { eventNoun, type AfricaWebinarEvent, type WebinarProgramOrdinal } from "@/lib/africa-events";
 import { africaRoutes } from "@/lib/africa-routes";
 import { categorizeAfricaEvents, getEventEndIso } from "@/lib/africa-event-schedule";
 import { PROGRAM_META, PROGRAM_ORDINALS } from "@/lib/africa-program-meta";
@@ -89,7 +89,7 @@ function UpcomingEventActions({
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal-700 px-6 text-sm font-semibold text-white transition hover:bg-teal-600"
         >
-          {live ? "Join webinar" : "Register now"}
+          {live ? `Join ${eventNoun(event)}` : "Register now"}
         </a>
       ) : (
         <span className="inline-flex min-h-11 cursor-default items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100 px-6 text-sm font-semibold text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
@@ -116,6 +116,7 @@ function FeaturedCountdownBanner({ event }: { event: AfricaWebinarEvent }) {
         title={event.title}
         registerHref={event.registerHref}
         joinHref={event.joinHref}
+        noun={eventNoun(event)}
       />
     </div>
   );
@@ -147,7 +148,7 @@ function FeaturedEventCard({ event, live }: { event: AfricaWebinarEvent; live: b
 
           <div className="bg-white p-6 sm:p-8 dark:bg-zinc-900/80">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-teal-700 dark:text-teal-400">
-              Webinar Series | Real Life Research Institute
+              {event.kind === "quiz" ? "Year-End Celebration" : "Webinar Series"} | Real Life Research Institute
             </p>
             <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-zinc-900 dark:text-zinc-50">
               {event.title}

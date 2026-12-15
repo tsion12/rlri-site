@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { AfricaWebinarEvent, WebinarProgramOrdinal } from "@/lib/africa-events";
+import { eventNoun, type AfricaWebinarEvent, type WebinarProgramOrdinal } from "@/lib/africa-events";
 import { getEventEndMs } from "@/lib/africa-event-schedule";
-import { PROGRAM_META, PROGRAM_ORDINALS } from "@/lib/africa-program-meta";
+import { PROGRAM_META, PROGRAM_ORDINALS, eventProgramMeta } from "@/lib/africa-program-meta";
 import { africaEmails } from "@/lib/africa-routes";
 import { tentativeWebinarForMonth, webinarSlotForMonth } from "@/lib/africa-webinar-cadence";
 import { AddToCalendarButton } from "@/components/africa/AddToCalendarButton";
@@ -225,7 +225,7 @@ export function EventsCalendar({
                 type="button"
                 onClick={() => setSelectedKey(cell.key)}
                 aria-pressed={isActive}
-                aria-label={`${dayEvents.length} webinar${dayEvents.length > 1 ? "s" : ""} on ${cell.key}`}
+                aria-label={`${dayEvents.length} event${dayEvents.length > 1 ? "s" : ""} on ${cell.key}`}
                 className={`${base} ${tone} cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
                   isActive
                     ? "bg-teal-700 text-white hover:bg-teal-700 dark:bg-teal-600 dark:text-white"
@@ -240,7 +240,7 @@ export function EventsCalendar({
                     <span
                       key={`${event.id}-${i}`}
                       className={`size-1.5 rounded-full ${
-                        isActive ? "bg-white/90" : PROGRAM_META[event.supportProgram].dotClass
+                        isActive ? "bg-white/90" : eventProgramMeta(event.supportProgram).dotClass
                       }`}
                     />
                   ))}
@@ -325,7 +325,7 @@ export function EventsCalendar({
               const startMs = new Date(event.isoDate).getTime();
               const live = nowMs >= startMs && nowMs < getEventEndMs(event);
               const past = nowMs >= getEventEndMs(event);
-              const meta = PROGRAM_META[event.supportProgram];
+              const meta = eventProgramMeta(event.supportProgram);
               return (
                 <li key={event.id}>
                   <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${meta.chipClass}`}>
@@ -349,7 +349,7 @@ export function EventsCalendar({
                         rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-600"
                       >
-                        Join webinar
+                        Join {eventNoun(event)}
                       </a>
                     ) : event.registerHref ? (
                       <a

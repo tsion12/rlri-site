@@ -9,9 +9,11 @@ type Props = {
   eventHref: string;
   registerHref?: string | null;
   joinHref?: string | null;
+  /** Event noun for labels ("webinar", "quiz"). */
+  noun?: string;
 };
 
-export function HeroEventCta({ startISO, endISO, eventHref, registerHref, joinHref }: Props) {
+export function HeroEventCta({ startISO, endISO, eventHref, registerHref, joinHref, noun = "webinar" }: Props) {
   const phase = useEventWebinarPhase(startISO, endISO);
   const liveJoinHref = joinHref ?? registerHref;
 
@@ -23,7 +25,7 @@ export function HeroEventCta({ startISO, endISO, eventHref, registerHref, joinHr
         rel="noopener noreferrer"
         className="mt-3 inline-flex text-sm font-semibold text-emerald-800 hover:underline dark:text-emerald-300"
       >
-        Join webinar
+        Join {noun}
       </a>
     );
   }
@@ -33,7 +35,7 @@ export function HeroEventCta({ startISO, endISO, eventHref, registerHref, joinHr
       href={eventHref}
       className="mt-5 inline-flex text-sm font-semibold text-emerald-800 hover:underline dark:text-emerald-300"
     >
-      Register for event
+      {noun === "quiz" ? "Register to play" : "Register for event"}
     </Link>
   );
 }

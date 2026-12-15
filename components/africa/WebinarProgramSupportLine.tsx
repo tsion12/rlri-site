@@ -6,7 +6,8 @@ const linkClass =
   "font-medium text-teal-800 underline underline-offset-2 transition hover:text-teal-600 dark:text-teal-300 dark:hover:text-teal-200";
 
 type Props = {
-  program: WebinarProgramOrdinal;
+  /** Omit (or pass undefined) for institute-wide events; the line is then not rendered. */
+  program?: WebinarProgramOrdinal;
   className?: string;
 };
 
@@ -14,6 +15,7 @@ type Props = {
  * Standard attribution line linking a webinar to its supporting program on /africa/programs.
  */
 export function WebinarProgramSupportLine({ program, className = "" }: Props) {
+  if (!program) return null;
   const { href, name } = PROGRAM_META[program];
   return (
     <p className={`text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 ${className}`.trim()}>

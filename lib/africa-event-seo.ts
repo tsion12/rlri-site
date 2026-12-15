@@ -16,10 +16,13 @@ export function eventDetailMetadata({
   title,
   description,
   path,
+  image = DEFAULT_OG_IMAGE,
 }: {
   title: string;
   description: string;
   path: string;
+  /** Social-card image; defaults to the site logo. */
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   return {
     title,
@@ -31,13 +34,13 @@ export function eventDetailMetadata({
       siteName: SITE_NAME,
       title,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [DEFAULT_OG_IMAGE.url],
+      images: [image.url],
     },
   };
 }
