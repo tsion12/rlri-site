@@ -100,6 +100,101 @@ const QUIZ_DAY_TIPS = [
   "Join a few minutes early so you are in before Question 1.",
 ] as const;
 
+/** Quick help for players (#help). Public page: never add the Zoom meeting ID or passcode here. */
+const QUICK_HELP = [
+  {
+    title: "Joining Zoom",
+    items: [
+      {
+        question: "The Zoom link doesn’t open.",
+        answer: "Open the Zoom app, tap Join, and enter the meeting ID and passcode from your “How to join” email.",
+      },
+      {
+        question: "It says I’m in the waiting room.",
+        answer: "Stay there. We’ll let you in.",
+      },
+      {
+        question: "I can’t hear anything.",
+        answer: "Tap Join Audio in Zoom and choose Wi-Fi or internet audio. Then turn up your phone’s volume.",
+      },
+    ],
+  },
+  {
+    title: "Joining the game",
+    items: [
+      {
+        question: "Where is the game link?",
+        answer:
+          "In the Zoom chat. If you joined late, you may not see older messages, so write “link please” in the chat and we’ll post it again.",
+      },
+      {
+        question: "The QR code won’t scan.",
+        answer:
+          "Tap the game link in the Zoom chat instead. If you’re using one phone for both Zoom and the game, always use the link.",
+      },
+      {
+        question: "The link or code doesn’t work.",
+        answer:
+          "The game opens only when the host starts it. Wait a few seconds and try again. You can also go to play.triviamaker.com and type the code shown on the screen.",
+      },
+      {
+        question: "My name is already taken.",
+        answer: "Add your country, for example “Mary Banda Zambia”.",
+      },
+      {
+        question: "I’m stuck on Get Ready!",
+        answer:
+          "That’s normal before the game starts. The first question appears by itself. If others are already answering, refresh the page.",
+      },
+      {
+        question: "I’m late. Can I still play?",
+        answer:
+          "Yes. Open the game link and type your full name. You’ll miss the points for questions already played.",
+      },
+    ],
+  },
+  {
+    title: "During the game",
+    items: [
+      {
+        question: "A question doesn’t load.",
+        answer: "Refresh the page.",
+      },
+      {
+        question: "I lost my connection.",
+        answer:
+          "Open the same game link again on the same phone and browser. You’ll keep your points and rejoin at the next question.",
+      },
+      {
+        question: "My phone is slow.",
+        answer: "Turn off your Zoom video and close other apps. If you can, switch to Wi-Fi or a stronger signal.",
+      },
+      {
+        question: "I tapped the wrong answer.",
+        answer: "Your first tap is final. Get ready for the next question!",
+      },
+    ],
+  },
+  {
+    title: "Part B and winners",
+    items: [
+      {
+        question: "My Part A link doesn’t work for Part B.",
+        answer: "Part B has a new link. Look for the newest one in the Zoom chat, and type the same name again.",
+      },
+      {
+        question: "I think my score is wrong.",
+        answer: "Write to Peace in the Zoom chat and we’ll check it.",
+      },
+      {
+        question: "How do I know if I’ve won?",
+        answer:
+          "We announce provisional winners on Zoom, so please stay until the end. We confirm every winner by email after checking. Each person can win in one part only.",
+      },
+    ],
+  },
+] as const;
+
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Deterministic "27 Nov" label from the ISO date (no timezone math, so SSR and client agree). */
@@ -530,6 +625,70 @@ export function AfricaEventYearEndQuizPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Quick help (#help) ───────────── */}
+      <section
+        id="help"
+        aria-labelledby="help-heading"
+        className="scroll-mt-20 border-t border-zinc-200/80 bg-zinc-50 py-20 dark:border-zinc-800 dark:bg-zinc-900/40 sm:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 id="help-heading" className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Quick help for players
+            </h2>
+
+            <p className="mt-6 rounded-2xl bg-teal-700/10 px-5 py-4 text-base leading-relaxed text-zinc-700 dark:bg-teal-400/15 dark:text-zinc-300">
+              <strong className="font-semibold text-zinc-900 dark:text-zinc-50">Try this first:</strong> refresh the
+              game page. If that doesn’t work, open the newest game link in the Zoom chat again.
+            </p>
+
+            {QUICK_HELP.map((group) => (
+              <div key={group.title} className="mt-10">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">
+                  {group.title}
+                </h3>
+                <div className="mt-4 space-y-3">
+                  {group.items.map((item) => (
+                    <details
+                      key={item.question}
+                      className="group rounded-2xl border border-zinc-200/80 bg-white open:border-teal-200/80 open:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:open:border-teal-800/50"
+                    >
+                      <summary className="flex cursor-pointer list-none items-start gap-3 rounded-2xl px-5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/40 [&::-webkit-details-marker]:hidden">
+                        <span className="min-w-0 flex-1 text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-50">
+                          {item.question}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors group-open:border-teal-600 group-open:bg-teal-700 group-open:text-white dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 dark:group-open:border-teal-600 dark:group-open:bg-teal-700 dark:group-open:text-white"
+                        >
+                          <svg
+                            className="size-3.5 transition-transform group-open:rotate-180"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          >
+                            <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                      </summary>
+                      <p className="border-t border-zinc-100 px-5 pb-5 pt-4 text-base leading-relaxed text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+                        {item.answer}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <p className="mt-10 rounded-2xl bg-teal-700/10 px-5 py-4 text-base leading-relaxed text-zinc-700 dark:bg-teal-400/15 dark:text-zinc-300">
+              <strong className="font-semibold text-zinc-900 dark:text-zinc-50">Still stuck?</strong> Write HELP in the
+              Zoom chat with your name and what you see on your screen. Then go back to your game tab.
+            </p>
           </div>
         </div>
       </section>
